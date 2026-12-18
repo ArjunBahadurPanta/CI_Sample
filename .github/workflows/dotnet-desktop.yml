@@ -28,12 +28,11 @@ jobs:
       - name: Restore NuGet Packages
         run: dotnet restore CI_Sample.sln
 
+      - name: Restore NuGet Packages
+        run: dotnet restore CI_Sample.sln
+
       - name: Build The Project
-        run: dotnet build CI_Sample/CI_Sample.csproj --configuration Release
+        run: dotnet build CI_Sample.csproj --configuration Release
 
       - name: Run the App
-        run: dotnet run --project CI_Sample/CI_Sample.csproj --configuration Release --no-build
-
-      
-
-      
+        run: dotnet run --project CI_Sample.csproj --configuration Release --no-build
