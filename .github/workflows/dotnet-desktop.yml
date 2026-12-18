@@ -1,0 +1,36 @@
+name: Run Sample Dotnet Console App
+
+on: 
+  push:
+  pull_request:
+
+jobs:
+  RunApp:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Look into Files
+        run: |
+          pwd
+          dir
+
+      - name: Setup Dotnet SDk
+        uses: actions/setup-dotnt@v4
+        with: 
+          dotnet-version: '7.0.x'
+
+      - name: restore NuGet Packets
+        run: nuget restore CI_Sample.sln
+
+      - name: Build The Project
+        run: dotnet build CI_Sample --configuration Release
+
+      - name: Run the App
+        run: dotnet run CI_Sample.sln --no-build
+
+      
+
+      
